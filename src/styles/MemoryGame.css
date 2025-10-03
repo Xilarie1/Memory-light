@@ -1,0 +1,102 @@
+/* src/styles/MemoryGame.css */
+.memory-game {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.game-header {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.stats {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.controls button {
+  padding: 0.4rem 0.8rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 100px);
+  gap: 12px;
+  justify-content: center;
+}
+
+/* Card button reset */
+.card {
+  width: 100px;
+  height: 120px;
+  padding: 0;
+  border: none;
+  background: none;
+  perspective: 800px;
+  cursor: pointer;
+}
+
+.card[disabled] {
+  cursor: default;
+}
+
+/* inner flipping */
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.45s;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+}
+
+/* front/back faces */
+.card-front,
+.card-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  border-radius: 8px;
+  backface-visibility: hidden;
+}
+
+/* back (the emoji) */
+.card-back {
+  background: white;
+  transform: rotateY(180deg);
+}
+
+/* front (hidden face) */
+.card-front {
+  background: #ddd;
+}
+
+/* when flipped, rotate the inner to reveal the back */
+.card.flipped .card-inner,
+.card.matched .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* mark matched with subtle highlight */
+.card.matched .card-back {
+  outline: 3px solid #6ee7b7;
+}
+
+/* win banner */
+.win-banner {
+  margin-top: 1rem;
+  background: #f0f9ff;
+  padding: 1rem;
+  border-radius: 6px;
+  text-align: center;
+}
