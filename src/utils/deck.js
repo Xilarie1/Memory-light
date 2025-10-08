@@ -1,9 +1,8 @@
-// src/utils/deck.js
 export function createDeck(values = null) {
   // default emoji set
   const baseValues =
     values ??
-    ["🐱", "🐶", "🦊", "🐻", "🐼", "🐸", "🦁", "🐵"].slice(0, 6); // pick 6 by default
+    ["❤️", "💎", "⭐", "⚡", "🔥", "🌙", "☂️", "❄️"].slice(0, 6); // pick 6 by default
 
   // create pairs with unique ids
   const pairs = baseValues.flatMap((value, i) => [

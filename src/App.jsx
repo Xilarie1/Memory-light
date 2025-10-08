@@ -1,4 +1,3 @@
-// src/App.jsx
 import React from "react";
 import MemoryGame from "./components/MemoryGame";
 import "./styles/MemoryGame.css";
